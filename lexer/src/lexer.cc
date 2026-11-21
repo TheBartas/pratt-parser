@@ -78,6 +78,8 @@ namespace pratt::lexer {
                 return Lexer::handleToken(ATokenType::EQUAL);
             case ',':
                 return Lexer::handleToken(ATokenType::COMMA);   
+            case ';':
+                return Lexer::handleToken(ATokenType::SEMICOLON);
         }
     }
 
@@ -87,18 +89,42 @@ namespace pratt::lexer {
 
     std::vector<AToken> Lexer::tokenize() {
         std::vector<AToken> tokens;
+        struct ErrorMsg {
+            bool is_failed;
+            ATokenType type;
+            std::string msg;
+        };
+
+        ErrorMsg msg{};
+
         for (
             auto token = Lexer::next();
-            !token.isTypeOf({
-                ATokenType::UNEXCEPTED,
-                ATokenType::EoF
-            });
+            !token.isTypeOf({ATokenType::EoF});
             token = Lexer::next()
         ) {
-            tokens.push_back(token);
+            tokens.emplace_back(token);
+
+            if (token.isTypeOf({
+                ATokenType::UNEXCEPTED
+            })) {
+                msg = {true, token.getType(), "[Error] Unexpected token in <Lexer>, got<" + std::string(token.getLexeme()) + ">"};
+                break;
+            }
         }
+        
+        // for (
+        //     auto token = Lexer::next();
+        //     !token.isTypeOf({
+        //         ATokenType::UNEXCEPTED,
+        //         ATokenType::EoF
+        //     });
+        //     token = Lexer::next()
+        // ) {
+        //     tokens.emplace_back(token);
+        // }
+        if (msg.is_failed) throw std::runtime_error(msg.msg);
         if (tokens.empty()) throw std::runtime_error("[Error] No tokens in stream <Lexer>"); // [TODO:0x0001]
-        tokens.push_back(AToken{ATokenType::EoF});
+        tokens.emplace_back(AToken{ATokenType::EoF});
         return tokens;
     }
 };

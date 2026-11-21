@@ -37,6 +37,7 @@ namespace pratt::debug {
                         case ATokenType::ROUND_BRACKET_OPEN: return "ROUND_BRACKET_OPEN";
                         case ATokenType::ROUND_BRACKET_CLOSE: return "ROUND_BRACKET_CLOSE";
                         case ATokenType::COMMA: return "COMMA";
+                        case ATokenType::SEMICOLON: return "SEMICOLON";
                     }
                     return "UNKNOWN";
                 }

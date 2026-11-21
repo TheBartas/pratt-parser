@@ -12,7 +12,7 @@ int main() {
     using AConfig = ::pratt::ast::context::ASTPrintableContextCfg;
 
     // Examples
-    std::string ex1 = "(4 + 5) * 5 / var"; // ( / ( * ( + 4 5 ) 5 ) var )
+    std::string ex1 = "(4 + 5) * 5 / var;"; // ( / ( * ( + 4 5 ) 5 ) var )
     std::string ex2 = "(4 * (var - 34) / 5 + 2)"; // + ( / ( * ( - ( var 34 ) ) 4 ) 5 ) 2
     std::string ex3 = "-3";
     std::string ex4 = "- 3";
@@ -24,9 +24,10 @@ int main() {
     std::string ex10 = "4";
     std::string ex11 = "a + pow(factor, N + 1)";
     std::string ex12 = "a = (4 + 5) * log10(X)";
+    std::string ex13 = "a = 6; b = 34";
 
     // Lexer
-    ALexer lexer(std::string_view{ex12});
+    ALexer lexer(std::string_view{ex13});
     const auto tokens = lexer.tokenize();
 
     PRINT_TOKEN_STREAM(tokens);

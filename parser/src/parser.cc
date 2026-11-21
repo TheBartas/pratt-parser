@@ -8,6 +8,9 @@ namespace pratt::parser {
     ASTNode Parser::parse() {
         auto expr = Parser::parseExpression(NUD);
 
+        
+        // if (type == ATokenType::SEMICOLON) { std::cout<< "Token = " <<op.getLexeme() << std::endl; ++current; break;}; // [TODO:0x0003]
+
         if (Parser::peek().getType() != ATokenType::EoF) {
             std::string msg = "[Error] Unexpected token <" + std::string(Parser::peek().getLexeme()) + ">!";
             throw std::runtime_error(msg); // [TODO:0x0001]
@@ -23,6 +26,8 @@ namespace pratt::parser {
         while (true) {
             const auto& op = Parser::peek();
             const auto type = op.getType();
+
+            std::cout << "[ " << op.getLexeme() << " ]" << std::endl; 
 
             if (const auto& postfixBp = Parser::postfixBindingPower(type)) {
                 if (postfixBp->left < minBp) break;
@@ -51,7 +56,7 @@ namespace pratt::parser {
 
     ASTNode Parser::parsePrefix() {
         const auto& token = Parser::advance();
-
+        std::cout << "[ " << token.getLexeme() << " ]" << std::endl; 
         switch (token.getType()) {
             case ATokenType::INT:
             case ATokenType::FLOAT:

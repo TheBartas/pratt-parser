@@ -18,7 +18,8 @@ namespace pratt::token {
         SLASH,
         ROUND_BRACKET_OPEN,
         ROUND_BRACKET_CLOSE,
-        COMMA
+        COMMA,
+        SEMICOLON
     };
 
     class Token final {
