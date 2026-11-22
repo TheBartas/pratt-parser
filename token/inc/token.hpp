@@ -18,6 +18,8 @@ namespace pratt::token {
         SLASH,
         ROUND_BRACKET_OPEN,
         ROUND_BRACKET_CLOSE,
+        SQUARE_BRACKET_OPEN,
+        SQUARE_BRACKET_CLOSE,
         COMMA,
         SEMICOLON
     };
@@ -31,6 +33,7 @@ namespace pratt::token {
             inline std::string_view getLexeme() const noexcept { return lexeme; }
 
             bool isTypeOf(std::initializer_list<TokenType>) const;
+            inline bool isTypeOf(TokenType tokenType) const { return (this->type == tokenType) ? true : false; }; 
 
         private:
             TokenType type{TokenType::UNEXCEPTED};

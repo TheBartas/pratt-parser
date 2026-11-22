@@ -14,7 +14,6 @@ namespace pratt::ast {
                     std::vector<ASTNode> _args) : callee{std::move(_callee)}, args{std::move(_args)} {}
 
                 void printExpr(const ASTPrintConfig& config) const override {
-                    // [TODO:0x0002]
                     callee->printExpr(config);
                     std::cout << config.openFunListArgs;
                     

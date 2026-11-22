@@ -7,5 +7,9 @@
 #include "expr_number.hpp"
 #include "expr_unary.hpp"
 #include "expr_function_call.hpp"
+#include "expr_array.hpp"
+#include "expr_array_index.hpp"
+#include "expr_assign.hpp"
+
 
 #endif

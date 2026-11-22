@@ -27,15 +27,17 @@ namespace pratt::parser {
             const auto& op = Parser::peek();
             const auto type = op.getType();
 
-            std::cout << "[ " << op.getLexeme() << " ]" << std::endl; 
-
             if (const auto& postfixBp = Parser::postfixBindingPower(type)) {
                 if (postfixBp->left < minBp) break;
                 (void)Parser::advance();
 
                 if (type == ATokenType::ROUND_BRACKET_OPEN) {
-                    lhs = std::move(Parser::parseFunctionCall(std::move(lhs), postfixBp->right));
+                    lhs = Parser::parseArgsOrElements<FunctionCallNode>(std::move(lhs), ATokenType::ROUND_BRACKET_CLOSE);
                 }
+                else if (op.isTypeOf(ATokenType::SQUARE_BRACKET_OPEN)) {
+                    lhs = Parser::parseArgsOrElements<ArrayIndexNode>(std::move(lhs), ATokenType::SQUARE_BRACKET_CLOSE);
+                }
+                
                 continue;
             }
 
@@ -44,7 +46,13 @@ namespace pratt::parser {
                 (void)Parser::advance();
 
                 auto rhs = Parser::parseExpression(infixBp->right);
-                lhs = std::make_unique<BinaryNode>(op.getLexeme(), std::move(lhs), std::move(rhs));
+
+                if (op.isTypeOf(ATokenType::EQUAL)) {
+                    lhs = std::make_unique<AssignNode>(std::move(lhs), std::move(rhs));
+                }
+                else {
+                    lhs = std::make_unique<BinaryNode>(op.getLexeme(), std::move(lhs), std::move(rhs));
+                }
 
                 continue;
             }
@@ -56,7 +64,6 @@ namespace pratt::parser {
 
     ASTNode Parser::parsePrefix() {
         const auto& token = Parser::advance();
-        std::cout << "[ " << token.getLexeme() << " ]" << std::endl; 
         switch (token.getType()) {
             case ATokenType::INT:
             case ATokenType::FLOAT:
@@ -71,6 +78,16 @@ namespace pratt::parser {
                 (void)Parser::advance();
                 return expr;
             }
+            case ATokenType::SQUARE_BRACKET_OPEN: {
+                std::vector<ASTNode> elements{};
+
+                while (true) {
+                    elements.emplace_back(Parser::parseExpression(NUD));
+                    if (Parser::advance().isTypeOf(ATokenType::SQUARE_BRACKET_CLOSE)) break;
+                }
+
+                return std::make_unique<ArrayNode>(std::move(elements));
+            }
             case ATokenType::MINUS: {
                 const auto [_, r_bp] = Parser::prefixBindingPower(token.getType());
                 auto expr = Parser::parseExpression(r_bp);
@@ -81,12 +98,12 @@ namespace pratt::parser {
         throw std::runtime_error("[Error] Bad token in <parsePrefix>!"); // [TODO:0x0001]
     }
 
-    std::unique_ptr<FunctionCallNode> Parser::parseFunctionCall(ASTNode callee, std::uint16_t bp) {
+    std::vector<ASTNode> Parser::parseArgsOrElements(ATokenType endToken) {
         std::vector<ASTNode> args{};
         while(true) {
-            args.emplace_back(Parser::parseExpression(bp));
-            if (Parser::advance().getType() == ATokenType::ROUND_BRACKET_CLOSE) break;
+            args.emplace_back(Parser::parseExpression(NUD));
+            if (Parser::advance().isTypeOf(endToken)) break;
         }
-        return std::make_unique<FunctionCallNode>(std::move(callee), std::move(args));
+        return args;
     }
 }; // pratt::parser

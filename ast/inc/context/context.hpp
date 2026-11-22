@@ -12,6 +12,8 @@ namespace pratt::ast {
             std::string openFunListArgs{"|"};
             std::string closeFunListArgs{"|"};
             std::string spBeArgs{","};
+            std::string openArray{"["};
+            std::string closeArray{"]"};
         };
     }; // pratt::ast::context
 }; // pratt::ast

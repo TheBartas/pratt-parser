@@ -21,13 +21,18 @@ int main() {
     std::string ex7 = "pow(arg1, arg2)";
     std::string ex8 = "(4 + 3) * 4";
     std::string ex9 = "4 + 3 5"; // throws an error
-    std::string ex10 = "4";
+    std::string ex10 = "var = 4 * 7";
     std::string ex11 = "a + pow(factor, N + 1)";
     std::string ex12 = "a = (4 + 5) * log10(X)";
     std::string ex13 = "a = 6; b = 34";
+    std::string ex14 = "a = [cos(alpha) * factor, N, fun(ADD, args), a, b]";
+    std::string ex15 = "a = [5 * 6, 5, 6]";
+    std::string ex16 = "a = array[N*cos(alpha) + factor]";
+    std::string ex17 = "array[N, n] = fac*2 - L";
+    std::string ex18 = "array[i*2] = el";
 
     // Lexer
-    ALexer lexer(std::string_view{ex13});
+    ALexer lexer(std::string_view{ex17});
     const auto tokens = lexer.tokenize();
 
     PRINT_TOKEN_STREAM(tokens);
@@ -50,6 +55,6 @@ int main() {
     const std::unique_ptr<::pratt::ast::expr::Expr> AST_TEST = parser.parse();
 
 
-    const AConfig cfg2{.open = " (", .close = ") "};
+    const AConfig cfg2{.open = " ( ", .close = " ) ", .openFunListArgs = "(", .closeFunListArgs = ")"};
     PRINT_AST_CONFIG(*AST_TEST, cfg2);
 }

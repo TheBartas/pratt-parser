@@ -29,6 +29,9 @@ namespace pratt::parser {
     using IdentifierNode = ::pratt::ast::expr::IdentifierExpr;
     using UnaryNode = ::pratt::ast::expr::UnaryExpr;
     using FunctionCallNode = ::pratt::ast::expr::FunctionCallExpr;
+    using ArrayNode = ::pratt::ast::expr::ArrayExpr;
+    using ArrayIndexNode = ::pratt::ast::expr::ArrayIndexExpr;
+    using AssignNode = ::pratt::ast::expr::AssignExpr;
 }; // pratt::parser
 
 namespace pratt::parser {
@@ -50,9 +53,14 @@ namespace pratt::parser {
 
             ASTNode parseExpression(std::uint16_t);
             ASTNode parsePrefix(); // Parsing NUD
-            std::unique_ptr<FunctionCallNode> parseFunctionCall(ASTNode, std::uint16_t);
+            std::vector<ASTNode> parseArgsOrElements(ATokenType);
+            std::unique_ptr<FunctionCallNode> parseFunctionCall(ASTNode);
+            std::unique_ptr<ArrayIndexNode> parseArrayIndexNode(ASTNode);
 
-
+            template <typename Node>
+            std::unique_ptr<Node> parseArgsOrElements(ASTNode node, ATokenType type) {
+                return std::make_unique<Node>(std::move(node), Parser::parseArgsOrElements(type));
+            }
             
             constexpr context::BindingPower prefixBindingPower(ATokenType type) noexcept {
                 switch (type) {
@@ -81,6 +89,7 @@ namespace pratt::parser {
             constexpr std::optional<context::BindingPower> postfixBindingPower(ATokenType type) noexcept {
                 switch (type) {
                     case ATokenType::ROUND_BRACKET_OPEN:
+                    case ATokenType::SQUARE_BRACKET_OPEN:
                         return context::BindingPower{POSTFIX_BP, 0};
                     default:
                         return std::nullopt; // [ EoF, COMMA ]
