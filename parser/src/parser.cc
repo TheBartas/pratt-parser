@@ -97,13 +97,4 @@ namespace pratt::parser {
         }
         throw std::runtime_error("[Error] Bad token in <parsePrefix>!"); // [TODO:0x0001]
     }
-
-    std::vector<ASTNode> Parser::parseArgsOrElements(ATokenType endToken) {
-        std::vector<ASTNode> args{};
-        while(true) {
-            args.emplace_back(Parser::parseExpression(NUD));
-            if (Parser::advance().isTypeOf(endToken)) break;
-        }
-        return args;
-    }
 }; // pratt::parser

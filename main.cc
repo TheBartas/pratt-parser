@@ -4,6 +4,7 @@
 #include <parser.hpp>
 #include <ast.hpp>
 #include <debug.hpp>
+#include <diagnostics.hpp>
 
 int main() {
     // Aliases
@@ -30,31 +31,38 @@ int main() {
     std::string ex16 = "a = array[N*cos(alpha) + factor]";
     std::string ex17 = "array[N, n] = fac*2 - L";
     std::string ex18 = "array[i*2] = el";
+    std::string ex19 = "te#st = 32;";
 
     // Lexer
-    ALexer lexer(std::string_view{ex17});
-    const auto tokens = lexer.tokenize();
+    ALexer lexer(std::string_view{ex19});
 
-    PRINT_TOKEN_STREAM(tokens);
-
-    // Example AST
-    const auto AST = ::pratt::ast::expr::BinaryExpr(
-        "+",
-        std::make_unique<::pratt::ast::expr::NumberExpr>("5"),
-        std::make_unique<::pratt::ast::expr::BinaryExpr>(
-            "*",
-            std::make_unique<::pratt::ast::expr::NumberExpr>("3"),
-            std::make_unique<::pratt::ast::expr::NumberExpr>("7")
-        )
-    );
-    const AConfig cfg{.open = "{ ", .close = " }"};
-    PRINT_AST_CONFIG(AST, cfg);
-
-    // Parser
-    ::pratt::parser::Parser parser{tokens};
-    const std::unique_ptr<::pratt::ast::expr::Expr> AST_TEST = parser.parse();
+    try {
+        const auto tokens = lexer.tokenize();
+        PRINT_TOKEN_STREAM(tokens);
+    } catch (const ::pratt::handler::diagnostics::error::LexerException& e) {
+        std::cout << e.what();
+    }
 
 
-    const AConfig cfg2{.open = " ( ", .close = " ) ", .openFunListArgs = "(", .closeFunListArgs = ")"};
-    PRINT_AST_CONFIG(*AST_TEST, cfg2);
+
+    // // Example AST
+    // const auto AST = ::pratt::ast::expr::BinaryExpr(
+    //     "+",
+    //     std::make_unique<::pratt::ast::expr::NumberExpr>("5"),
+    //     std::make_unique<::pratt::ast::expr::BinaryExpr>(
+    //         "*",
+    //         std::make_unique<::pratt::ast::expr::NumberExpr>("3"),
+    //         std::make_unique<::pratt::ast::expr::NumberExpr>("7")
+    //     )
+    // );
+    // const AConfig cfg{.open = "{ ", .close = " }"};
+    // PRINT_AST_CONFIG(AST, cfg);
+
+    // // Parser
+    // ::pratt::parser::Parser parser{tokens};
+    // const std::unique_ptr<::pratt::ast::expr::Expr> AST_TEST = parser.parse();
+
+
+    // const AConfig cfg2{.open = " ( ", .close = " ) ", .openFunListArgs = "(", .closeFunListArgs = ")"};
+    // PRINT_AST_CONFIG(*AST_TEST, cfg2);
 }

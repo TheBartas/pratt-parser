@@ -53,13 +53,19 @@ namespace pratt::parser {
 
             ASTNode parseExpression(std::uint16_t);
             ASTNode parsePrefix(); // Parsing NUD
-            std::vector<ASTNode> parseArgsOrElements(ATokenType);
             std::unique_ptr<FunctionCallNode> parseFunctionCall(ASTNode);
             std::unique_ptr<ArrayIndexNode> parseArrayIndexNode(ASTNode);
 
             template <typename Node>
             std::unique_ptr<Node> parseArgsOrElements(ASTNode node, ATokenType type) {
-                return std::make_unique<Node>(std::move(node), Parser::parseArgsOrElements(type));
+
+                std::vector<ASTNode> args{};
+                while(true) {
+                    args.emplace_back(Parser::parseExpression(NUD));
+                    if (Parser::advance().isTypeOf(type)) break;
+                }
+
+                return std::make_unique<Node>(std::move(node), std::move(args));
             }
             
             constexpr context::BindingPower prefixBindingPower(ATokenType type) noexcept {

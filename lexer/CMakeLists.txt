@@ -10,4 +10,6 @@ target_include_directories(Lexer
 target_link_libraries(Lexer
     PUBLIC
         Token
+    PRIVATE
+        Handler
 )

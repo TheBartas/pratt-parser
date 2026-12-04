@@ -93,41 +93,24 @@ namespace pratt::lexer {
 
     std::vector<AToken> Lexer::tokenize() {
         std::vector<AToken> tokens;
-        struct ErrorMsg {
-            bool is_failed;
-            ATokenType type;
-            std::string msg;
-        };
+        while (true)
+        {
+            AToken token = Lexer::next();
 
-        ErrorMsg msg{};
+            if (token.isTypeOf(ATokenType::EoF)) break;
 
-        for (
-            auto token = Lexer::next();
-            !token.isTypeOf({ATokenType::EoF});
-            token = Lexer::next()
-        ) {
-            tokens.emplace_back(token);
-
-            if (token.isTypeOf({
-                ATokenType::UNEXCEPTED
-            })) {
-                msg = {true, token.getType(), "[Error] Unexpected token in <Lexer>, got<" + std::string(token.getLexeme()) + ">"};
-                break;
+            if (token.isTypeOf(ATokenType::UNEXCEPTED)) {
+                LEXER_ERROR(
+                    ptterr::context::SourceLocation{.file="TEMP", .line=0, .column=0}, 
+                    "Unexcepted token <{}>",
+                    token.getLexeme()
+                );
             }
+
+            tokens.emplace_back(std::move(token));
         }
-        
-        // for (
-        //     auto token = Lexer::next();
-        //     !token.isTypeOf({
-        //         ATokenType::UNEXCEPTED,
-        //         ATokenType::EoF
-        //     });
-        //     token = Lexer::next()
-        // ) {
-        //     tokens.emplace_back(token);
-        // }
-        if (msg.is_failed) throw std::runtime_error(msg.msg);
-        if (tokens.empty()) throw std::runtime_error("[Error] No tokens in stream <Lexer>"); // [TODO:0x0001]
+
+        if (tokens.empty()) LEXER_ERROR(::pratt::handler::diagnostics::error::context::SourceLocation{.file="TEMP", .line=0, .column=0}, "Test error");
         tokens.emplace_back(AToken{ATokenType::EoF});
         return tokens;
     }
