@@ -8,7 +8,7 @@
 #include "context/context.hpp"
 #include "error_types.hpp"
 
-namespace pratt::handler::diagnostics {
+namespace pratt::diagnostics {
     namespace error {
         class Error final {
             private:
@@ -45,7 +45,7 @@ namespace pratt::handler::diagnostics {
                 }
 
         };
-    }; // pratt::handler::diagnostics::error
-}; // pratt::handler::diagnostics
+    }; // pratt::diagnostics::error
+}; // pratt::diagnostics
 
 #endif

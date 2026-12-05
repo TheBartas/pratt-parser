@@ -1,6 +1,6 @@
 #include "printable.hpp"
 
-namespace pratt::debug {
+namespace pratt::diagnostics {
     namespace printable {
         // public
         void Printable::printStream(
@@ -21,5 +21,5 @@ namespace pratt::debug {
             root.printExpr(config);
             std::cout << std::endl;
         }
-    }; // pratt::debug::printable
-}; // pratt::debug
+    }; // pratt::diagnostics::printable
+}; // pratt::diagnostics

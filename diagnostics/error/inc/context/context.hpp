@@ -3,7 +3,7 @@
 
 #include <string>
 
-namespace pratt::handler::diagnostics::error {
+namespace pratt::diagnostics::error {
     namespace context {
         struct SourceLocation {
             std::string file{};
@@ -11,6 +11,6 @@ namespace pratt::handler::diagnostics::error {
             std::size_t column{};
         };
     }
-}; // pratt::handler::diagnostics::error
+}; // pratt::diagnostics::error
 
 #endif

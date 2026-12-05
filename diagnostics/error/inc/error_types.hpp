@@ -3,7 +3,7 @@
 
 #include <stdexcept>
 
-namespace pratt::handler::diagnostics {
+namespace pratt::diagnostics {
     namespace error {
         class PrattError : public std::runtime_error {
             public:
@@ -25,7 +25,7 @@ namespace pratt::handler::diagnostics {
             public:
                 using PrattError::PrattError;
         };
-    }; // pratt::handler::diagnostics::error
-}; // pratt::handler::diagnostics
+    }; // pratt::diagnostics::error
+}; // pratt::diagnostics
 
 #endif

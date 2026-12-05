@@ -29,7 +29,7 @@
 
 #include "error/inc/error.hpp"
 
-namespace ptterr = ::pratt::handler::diagnostics::error; // pratt error
+namespace ptterr = ::pratt::diagnostics::error; // pratt error
 
 #define LEXER_ERROR(sourceLocation, message, ...) \
     ptterr::Error::cThrow<ptterr::LexerException>(0x001A, sourceLocation, message __VA_OPT__(,) __VA_ARGS__)

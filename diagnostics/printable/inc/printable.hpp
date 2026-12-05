@@ -7,14 +7,14 @@
 #include "token.hpp"
 #include "ast.hpp"
 
-namespace pratt::debug {
+namespace pratt::diagnostics {
     using AToken = ::pratt::token::Token;
     using ATokenType = ::pratt::token::TokenType;
     using AExpr = ::pratt::ast::expr::Expr;
     using ASTPrintConfig = ::pratt::ast::context::ASTPrintableContextCfg;
 }; // pratt::debug
 
-namespace pratt::debug {
+namespace pratt::diagnostics {
     namespace printable {
         class Printable final {
             public:
@@ -44,7 +44,7 @@ namespace pratt::debug {
                     return "UNKNOWN";
                 }
         };
-    }; // pratt::debug::printable
-}; // pratt::debug
+    }; // pratt::diagnostics::printable
+}; // pratt::diagnostics
 
 #endif
