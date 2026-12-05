@@ -5,7 +5,6 @@
 #include <stdexcept>
 
 #include "token.hpp"
-#include "diagnostics.hpp"
 
 namespace pratt::lexer {
     using AToken = ::pratt::token::Token;

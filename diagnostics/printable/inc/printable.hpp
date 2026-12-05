@@ -24,7 +24,7 @@ namespace pratt::debug {
             private:
                 static constexpr std::string_view getTokenName(ATokenType type) noexcept {
                     switch(type) {
-                        case ATokenType::UNEXCEPTED: return "UNEXCEPTED";
+                        case ATokenType::UNEXPECTED: return "UNEXPECTED";
                         case ATokenType::EoF: return "EoF";
                         case ATokenType::IDENTIFIER: return "IDENTIFIER";
                         case ATokenType::FLOAT: return "FLOAT";

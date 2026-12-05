@@ -6,7 +6,7 @@
 
 namespace pratt::token {
     enum class TokenType {
-        UNEXCEPTED,
+        UNEXPECTED,
         EoF,
         IDENTIFIER,
         FLOAT,
@@ -36,7 +36,7 @@ namespace pratt::token {
             inline bool isTypeOf(TokenType tokenType) const { return (this->type == tokenType) ? true : false; }; 
 
         private:
-            TokenType type{TokenType::UNEXCEPTED};
+            TokenType type{TokenType::UNEXPECTED};
             std::string_view lexeme{};
     };
 

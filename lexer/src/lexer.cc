@@ -1,4 +1,5 @@
 #include "lexer.hpp"
+#include <diagnostics.hpp>
 
 namespace pratt::lexer {
     // private
@@ -61,7 +62,7 @@ namespace pratt::lexer {
 
         switch (c) {
             default:
-                return Lexer::handleToken(ATokenType::UNEXCEPTED);
+                return Lexer::handleToken(ATokenType::UNEXPECTED);
             case '+':
                 return Lexer::handleToken(ATokenType::PLUS);
             case '-':
@@ -99,10 +100,10 @@ namespace pratt::lexer {
 
             if (token.isTypeOf(ATokenType::EoF)) break;
 
-            if (token.isTypeOf(ATokenType::UNEXCEPTED)) {
+            if (token.isTypeOf(ATokenType::UNEXPECTED)) {
                 LEXER_ERROR(
                     ptterr::context::SourceLocation{.file="TEMP", .line=0, .column=0}, 
-                    "Unexcepted token <{}>",
+                    "Unexpected token <{}>",
                     token.getLexeme()
                 );
             }
@@ -110,7 +111,7 @@ namespace pratt::lexer {
             tokens.emplace_back(std::move(token));
         }
 
-        if (tokens.empty()) LEXER_ERROR(::pratt::handler::diagnostics::error::context::SourceLocation{.file="TEMP", .line=0, .column=0}, "Test error");
+        if (tokens.empty()) LEXER_ERROR(::pratt::handler::diagnostics::error::context::SourceLocation{.file="TEMP", .line=0, .column=0}, "Test error"); // [TODO:0x0008]
         tokens.emplace_back(AToken{ATokenType::EoF});
         return tokens;
     }

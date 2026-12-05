@@ -3,7 +3,6 @@
 #include <lexer.hpp>
 #include <parser.hpp>
 #include <ast.hpp>
-#include <debug.hpp>
 #include <diagnostics.hpp>
 
 int main() {

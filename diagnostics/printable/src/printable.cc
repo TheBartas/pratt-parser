@@ -1,4 +1,4 @@
-#include "inc/printable.hpp"
+#include "printable.hpp"
 
 namespace pratt::debug {
     namespace printable {

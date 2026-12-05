@@ -4,8 +4,11 @@
 [TODO:0x0004] Add parseStatement and Statement Expr.
 [TODO:0x0005] Add TRACE.
 [TODO:0x0006] Add CompilationHandler.
-[TODO:0x0007] Move diagnostics into debug. Refactor debug.
+[TODO:0x0008] Remove it after implementing compilation handler.
+[TODO:0x0009] Create one common macro for throwing an error.
+[TODO:0x0010] [Related:0x0009] Update diagnostics/error with EID system.
 
 # If TODO is done, move it to section below:
 [TODO:0x0001] Change into error handler class. [DONE]
 [TODO:0x0002] Add body to print function in FunctionCallExpr. [DONE]
+[TODO:0x0007] Move diagnostics into debug. Refactor debug. [DONE]: Change 'debug' into 'diagnostics'
