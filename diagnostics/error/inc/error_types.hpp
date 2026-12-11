@@ -25,6 +25,11 @@ namespace pratt::diagnostics {
             public:
                 using PrattError::PrattError;
         };
+
+        class InternalException final : public PrattError {
+            public:
+                using PrattError::PrattError;
+        };
     }; // pratt::diagnostics::error
 }; // pratt::diagnostics
 

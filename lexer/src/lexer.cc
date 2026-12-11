@@ -101,7 +101,8 @@ namespace pratt::lexer {
             if (token.isTypeOf(ATokenType::EoF)) break;
 
             if (token.isTypeOf(ATokenType::UNEXPECTED)) {
-                LEXER_ERROR(
+                THROW_ERROR(
+                    ptterr::codes::lexer::UNEXPECTED_CHARACTER,
                     ptterr::context::SourceLocation{.file="TEMP", .line=0, .column=0}, 
                     "Unexpected token <{}>",
                     token.getLexeme()
@@ -111,7 +112,7 @@ namespace pratt::lexer {
             tokens.emplace_back(std::move(token));
         }
 
-        if (tokens.empty()) LEXER_ERROR(::pratt::handler::diagnostics::error::context::SourceLocation{.file="TEMP", .line=0, .column=0}, "Test error"); // [TODO:0x0008]
+        if (tokens.empty()) THROW_ERROR(ptterr::codes::lexer::EMPTY_FILE, ::pratt::diagnostics::error::context::SourceLocation{.file="TEMP", .line=0, .column=0}, "Empty file"); // [TODO:0x0008]
         tokens.emplace_back(AToken{ATokenType::EoF});
         return tokens;
     }

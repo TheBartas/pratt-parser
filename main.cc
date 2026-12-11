@@ -31,14 +31,18 @@ int main() {
     std::string ex17 = "array[N, n] = fac*2 - L";
     std::string ex18 = "array[i*2] = el";
     std::string ex19 = "te#st = 32;";
+    std::string ex20 = "var1 = 5";
+    std::string ex21 = " ";
 
     // Lexer
-    ALexer lexer(std::string_view{ex19});
+    ALexer lexer(std::string_view{ex21});
 
     try {
         const auto tokens = lexer.tokenize();
         PRINT_TOKEN_STREAM(tokens);
-    } catch (const ::pratt::handler::diagnostics::error::LexerException& e) {
+    } catch (const ::pratt::diagnostics::error::LexerException& e) {
+        std::cout << e.what();
+    } catch (const ::pratt::diagnostics::error::InternalException& e) {
         std::cout << e.what();
     }
 
